@@ -4,11 +4,11 @@ import { register } from "../controllers/authController.js";
 
 const router = Router();
 
-// POST /auth/register
+// POST /api/register
 router.post("/register", register);
-// POST /auth/login
+// POST /api/login
 router.post("/login", login);
-// POST /auth/logout
+// POST /api/logout
 router.post("/logout", logout);
 
 export default router;
