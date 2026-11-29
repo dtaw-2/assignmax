@@ -1,9 +1,10 @@
 import "dotenv/config";
-import { PrismClient } from "@prisma/client";
+import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import { PrismaClient } from "./generated/prisma/client.ts";
 
-const prisma = new PrismaClient({
-  log: process.env.NODE_ENV === "development" ? ["query", "error", "warn"] : ["error"],
-});
+const adapter = new PrismaBetterSqlite3({ url: process.env.DATABASE_URL });
+
+export const prisma = new PrismaClient({ adapter });
 
 const connect = async () => {
   try {
@@ -19,4 +20,4 @@ const disconnect = async () => {
   await prisma.$disconnect();
 }
 
-export { prisma, connect, disconnect };
+export { connect, disconnect };
