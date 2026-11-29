@@ -1,0 +1,67 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Visibile {
+  PRIVATE @map("Private")
+  PUBLIC @map("Public")
+}
+
+enum AssignStatus {
+  NOTSTARTED @map("Not started")
+  INPROGRESS @map("In progress")
+  COMPLETED @map("Completed")
+}
+
+model users {
+  id Int @id @default(autoincrement())
+  username String @unique
+  email String @unique
+  password String
+  created_at DateTime @default(now())
+  assignments assignments[]
+  folders folders[]
+}
+
+model assignments {
+  id Int @id @default(autoincrement())
+  user_id Int
+  title String
+  description String
+  class String
+  dueDate DateTime
+  visibility Visibile @default(PRIVATE)
+  status AssignStatus @default(NOTSTARTED)
+  created_at DateTime @default(now())
+  user users @relation(fields: [user_id], references: [id])
+  folderItems folder_items[]
+}
+
+model folders {
+  id Int @id @default(autoincrement())
+  user_id Int
+  title String
+  description String
+  visibility String @default("Private")
+  created_at DateTime @default(now())
+  user users @relation(fields: [user_id], references: [id])
+  folderItems folder_items[]
+}
+
+model folder_items {
+  id Int @id @default(autoincrement())
+  folder_id Int @unique
+  assignment_id Int @unique
+  folder folders @relation(fields: [folder_id], references: [id])
+  assignment assignments @relation(fields: [assignment_id], references: [id])
+}
