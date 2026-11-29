@@ -36,8 +36,6 @@ CREATE TABLE folder_items (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     assignment_id INT,
     folder_id INT,
-
-    FOREIGN KEY (user_id) REFERENCES users(id),
     FOREIGN KEY (assignment_id) REFERENCES assignments(id),
     FOREIGN KEY (folder_id) REFERENCES folders(id)
 );
