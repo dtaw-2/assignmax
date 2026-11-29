@@ -16,8 +16,7 @@ const app = express();
 app.use(express.json()); // reads json response bodies and puts them in req.body
 
 // API routes
-app.use("/api/assignments", assignmentRoutes);
-app.use("/auth", authRouter);
+app.use("/api", authRouter);
 
 app.use(notFoundHandler); // catches any url that no route matched
 app.use(errorHandler); // catches errors and turns them into json
