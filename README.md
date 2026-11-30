@@ -9,7 +9,11 @@ cd server
 npm start
 ```
 
-If running correctly, you should see "API running on http://localhost:3001"
+If running correctly, you should see:
+```bash
+DB connected through prisma
+API running on http://localhost:3001
+```
 
 ## Database
 
@@ -32,14 +36,16 @@ npx prisma generate
 ```
 ## Database Rationale
 
-The main table of the database is the users table because most features on the web application will require an account to be used. With that in mind, the users-to-folders table is one-to-many, and the users-to-assignments table is also one-to-many. Assignments-to-folder_items is one-to-many, and folders-to-folder_items is a one-to-many connection as well. The primary key for all the tables in the database is id. We are thinking about adding more tables, but we are trying to get the basics down because of the SQLite and Prisma integration. We’re going to stay with the SQLite provider because it’s simple and aligns with our deadline. For a little security, we added a check function for some of the fields, like visibility and status in the assignments table. The goal is efficiency, security, and scalability. With the use of a database allows the server to be relieved of unnecessary use of space that could potentially limit the speed of the web application. It allows for easy filtering when looking at data with features like the SELECT function. It also allows for editing whole rows or columns of data, which is extremely helpful when working with large amounts of data. We also have the ability to truncate any tables that we don't want anymore.
+The main table of the database is the users table because most features on the web application will require an account to be used. With that in mind, the users-to-folders table is one-to-many, and the users-to-assignments table is also one-to-many. Assignments-to-folder_items is one-to-many, and folders-to-folder_items is a one-to-many connection as well. The primary key for all the tables in the database is id. We are thinking about adding more tables, but we are trying to get the basics down because of the SQLite and Prisma integration. We’re going to stay with the SQLite provider because it’s simple and aligns with our deadline. For a little security, we added a check function for some of the fields, like visibility and status in the assignments table. The goal is efficiency, security, and scalability. With the use of a database allows the server to be relieved of unnecessary use of space that could potentially limit the speed of the web application. It allows for easy filtering when looking at data with features like the SELECT function. It also allows for editing whole rows or columns of data, which is extremely helpful when working with large amounts of data. The applicaton will send data specfically defined in the authRouter.js file to a specifc table in the database, the table will then store the data specified to it, in return the applicaton will take the infromation placed from the table to display certain information when called upon.
 
 ## Security
 
-** OWASP migration**
+**OWASP migration**
+
 - Broken Access Control - We’re utilizing cookies because they come with an HttpOnly feature that prevents JavaScript attacks.
 - Cryptographic Failures - We’re using password salting and hashing to make sure passwords are secure.
 - Security Logging & Alerting Failures - Alerts will be more vague on user issues, specifically in authentication, to prevent attackers from knowing the exact cause of the error.
-** JWT expiration **
+- 
+**JWT expiration**
 
 - JWT tokens expire after 7 days.
