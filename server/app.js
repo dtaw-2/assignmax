@@ -1,51 +1,21 @@
+import "dotenv/config";
 import express from "express";
 import assignmentRoutes from "./routes/assignments.js";
 import authRouter from "./routes/authRouter.js";
+import { requireAuth } from "./middleware/auth.js";
 import { notFoundHandler, errorHandler } from "./middleware/errorHandler.js";
-import { config } from "dotenv";
-import { connect, disconnect } from "./db.js";
 
-config();
-
-//connects to database via prisma
-connect();
-
-// this is where we build the express app, but index.js is where it actually starts listening on a port
+// build the Express app; index.js starts listening
 const app = express();
+app.use(express.json());
 
-app.use(express.json()); // reads json response bodies and puts them in req.body
-
-// API routes
+// authentication routes, including compatibility with the /api prefix
+app.use("/auth", authRouter);
+app.use("/api/auth", authRouter);
 app.use("/api", authRouter);
 
-app.use(notFoundHandler); // catches any url that no route matched
-app.use(errorHandler); // catches errors and turns them into json
-
-//all of these below will shutdown the server and end connection with database without having any memory leaks
-
-//unhandled promise rejection
-process.on("unhandledRejection", (err) => {
-  console.error("Unhandled Rejection: ", err);
-  server.close(async () => {
-    await disconnect();
-    process.exit(1);
-  })
-});
-
-//uncaught exceptions
-process.on("uncaughtException", async (err) => {
-  console.error("Uncaught Exception: ", err);
-  await disconnect();
-  process.exit(1);
-});
-
-//shutdown
-process.on("SIGTERM", async () => {
-  console.log("Shutting down server...");
-  server.close(async () => {
-    await disconnect();
-    process.exit(0);
-  })
-});
-
+// all five assignment routes require a valid token
+app.use("/api/assignments", requireAuth, assignmentRoutes);
+app.use(notFoundHandler);
+app.use(errorHandler);
 export default app;

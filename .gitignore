@@ -4,3 +4,17 @@ dist
 *.db
 /generated/prisma
 server/dev.db
+
+
+# Local databases and secrets
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+node_modules/
+.idea/
+coverage/
+server/generated/
