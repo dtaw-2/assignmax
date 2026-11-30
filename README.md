@@ -1,67 +1,45 @@
-# Assignment Tracker (Milestone 2)
+# Assignmax (Milestone 3)
 
-This assignment tracker uses a React single page app which talks to an Express REST API. Assignments have a name, course, due date, and completion status.
-
-Created by Danielle Forth and Ryan Sobocienski
-
-## Project Outline
-```
-assignment-tracker/
-    client/         React single page application
-    server/         Express REST API and Vitest tests
-    docs/           API contract and debugging analysis
-```
-
-## Prerequisites
-- Node.js
-- Git
+This project is derived from the assignment tracker created by Ryan Sobocienski and Danielle Forth. The goal is to add new features to the existing project, including a database, login/registration system, folders/folder items, and themes. Other features to come if time permits. 
 
 ## Setup
 
-From the project's root folder, install each tier's dependencies using these commands:
-
-```bash
-cd client
-npm install
-cd ..
-cd server
-npm install
-cd ..
-```
-
-## Running the application
-
-This application needs both client and server running at the same time, so we need to use two separate terminals. Please note: When you create the second terminal, you will be sent back to the root folder. You will have to run "cd assignment-tracker" before you run cd client.
-
-**Terminal 1: API (localhost:3001)**
 ```bash
 cd server
-npm run dev
+npm start
 ```
 
 If running correctly, you should see "API running on http://localhost:3001"
 
-**Terminal 2: React app (localhost:5173)**
-```bash
-cd client
-npm run dev
-```
+## Database
 
-If running correctly, you should see "Local: http://localhost:5173/"
+**Before running any commands, Prisma 7 must be installed using npm**
 
-Then, open **http://localhost:5173/** in your browser.
+You should have a prisma folder containing a schema.prisma file; you’ll also receive a prisma.config.ts file. In the schema.prisma file, you will have a line that says datasource db, and underneath you should see the provider with your database provider. You can add tables under the database source.
 
-To stop a server, click into its terminal and press 'Ctrl + C'.
+**Once tables have been added:**
 
-## Running the tests
+To initialize the database, run:
 
 ```bash
-cd server
-npm test
+npx prisma migrate dev --name init
 ```
 
-All tests should pass, the tests do not need the server to be running.
+To generate the Prisma Client 
 
-## Notes
+```bash
+npx prisma generate
+```
+## Database Rationale
 
-- Data is stored in memory, so the two sample assignments will be reset every time the API server restarts.
+The main table of the database is the users table because most features on the web application will require an account to be used. With that in mind, the users-to-folders table is one-to-many, and the users-to-assignments table is also one-to-many. Assignments-to-folder_items is one-to-many, and folders-to-folder_items is a one-to-many connection as well. The primary key for all the tables in the database is id. We are thinking about adding more tables, but we are trying to get the basics down because of the SQLite and Prisma integration. We’re going to stay with the SQLite provider because it’s simple and aligns with our deadline. For a little security, we added a check function for some of the fields, like visibility and status in the assignments table. The goal is efficiency, security, and scalability. With the use of a database allows the server to be relieved of unnecessary use of space that could potentially limit the speed of the web application. It allows for easy filtering when looking at data with features like the SELECT function. It also allows for editing whole rows or columns of data, which is extremely helpful when working with large amounts of data. We also have the ability to truncate any tables that we don't want anymore.
+
+## Security
+
+** OWASP migration**
+- Broken Access Control - We’re utilizing cookies because they come with an HttpOnly feature that prevents JavaScript attacks.
+- Cryptographic Failures - We’re using password salting and hashing to make sure passwords are secure.
+- Security Logging & Alerting Failures - Alerts will be more vague on user issues, specifically in authentication, to prevent attackers from knowing the exact cause of the error.
+** JWT expiration **
+
+- JWT tokens expire after 7 days.
