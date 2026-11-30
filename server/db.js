@@ -20,4 +20,12 @@ const disconnect = async () => {
   await prisma.$disconnect();
 }
 
+export async function rows(sql, params = [], client = prisma) {
+  return await client.$queryRawUnsafe(sql, ...params);
+}
+
+export async function run(sql, params = [], client = prisma) {
+  return await client.$executeRawUnsafe(sql, ...params);
+}
+
 export { connect, disconnect };

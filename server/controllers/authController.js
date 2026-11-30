@@ -6,18 +6,11 @@ export const register = async (req, res) => {
   const { username, email, password } = req.body;
 
   // checking to see if username or password exists
-  const checkUsername = await prisma.users.findUnique({
-    where: { username: username },
-  })
-  if (checkUsername) {
-    return res.status(406).json({ error: "User already has this username" })
-  }
-  const checkEmaill = await prisma.users.findUnique({
-    where: { email: email },
-  })
-  if (checkEmaill) {
-    return res.status(406).json({ error: "User already has this e-mail" })
-  }
+   if (typeof username !== "string" || !username.trim() ||
+       typeof email !== "string" || !email.includes("@") ||
+       typeof password !== "string" || password.length < 8 || Buffer.byteLength(password) > 72) {
+     return res.status(400).json({ error: "Username, email and a password of at least 8 characters are required" });
+   }
 
   // password hash
   const salt = await bcrypt.genSalt(10);
@@ -25,10 +18,8 @@ export const register = async (req, res) => {
 
   const user = await prisma.users.create({
     data: {
-      username,
-      email,
-      password: hashPwd,
-    },
+          username: username.trim(), email: email.trim().toLowerCase(), password: hashPwd
+        },
   });
   const token = generateToken(user.id, user.username, user.email, res);
 
@@ -38,20 +29,20 @@ export const register = async (req, res) => {
 export const login = async (req, res) => {
   const { username, password } = req.body;
 
+  if (typeof username !== "string" || typeof password !== "string") {
+     return res.status(400).json({ error: "Username and password are required" });
+  }
+
   //check if the user exists
   const user = await prisma.users.findUnique({
     where: { username: username },
   });
 
-  if (!user) {
-    return res.status(404).json({error: "Invalid username or password"})
-  }
-
   // check to if the passsword is valid
   const checkPwd = await bcrypt.compare(password, user.pwd);
 
-  if (!checkPwd) {
-    return res.status(404).json({error: "Invalid username or password"})
+  if (!user || !checkPwd) {
+      return res.status(401).json({ error: "Invalid username or password" });
   }
 
   // JWT token
