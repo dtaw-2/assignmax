@@ -1,9 +1,21 @@
+import "dotenv/config";
 import app from "./app.js";
-import { insert } from "./data/assignmentStore.js";
+import { connect, disconnect } from "./db.js";
 
-// the vite dev server forwards /api requests to this port (3001)
-const PORT = 3001;
-
-app.listen(PORT, () => {
-  console.log(`API running on http://localhost:${PORT}`);
+if (!process.env.JWT_SECRET || !process.env.DATABASE_URL) {
+  throw new Error("DATABASE_URL and JWT_SECRET must be configured in .env");
+}
+await connect();
+const port = Number(process.env.PORT ?? 3001);
+const server = app.listen(port, () => {
+  console.log(`API running on http://localhost:${server.address().port}`);
 });
+
+function shutdown() {
+  server.close(async () => {
+    await disconnect();
+    process.exit(0);
+  });
+}
+process.on("SIGINT", shutdown);
+process.on("SIGTERM", shutdown);

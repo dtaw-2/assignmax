@@ -1,47 +1,56 @@
-// this is the file that actually interacts with the list of assignments
-// doesn't care about http or validation, basically just reads / writes the array
-// data is kept in memory (resets whenever the server restarts)
+// reads and writes assignments in SQLite instead of a temporary array
+import { prisma, rows, run } from "../db.js";
 
-let assignments = []; // all assignments currently stored
-let nextId = 1; // the id the next assignment will get
-
-// returns all assignments
-export function getAll() {
-  return assignments;
+// keep the inherited frontend's field names without changing the new schema
+const columns = 'id, user_id, title, "class", CAST(dueDate AS TEXT) AS dueDate, status';
+function formatAssignment(a) {
+  if (!a) return undefined;
+  const date = /^-?\d+$/.test(a.dueDate)
+    ? new Date(Number(a.dueDate)).toISOString() : a.dueDate;
+  return {
+    id: Number(a.id), userId: Number(a.user_id), name: a.title,
+    course: a.class, dueDate: String(date).slice(0, 10),
+    completed: a.status === "Completed"
+  };
 }
 
-// returns the assignment with this specified id, or undefined if there is not one
-export function getById(id) {
-  return assignments.find((a) => a.id === id);
+export async function getAll(userId) {
+  const data = await rows(`SELECT ${columns} FROM assignments WHERE user_id = ? ORDER BY id`, [userId]);
+  return data.map(formatAssignment);
 }
 
-// adds a new assignment, gives it an id, returns it
-export function insert(data) {
-  const assignment = { id: nextId++, ...data };
-  assignments.push(assignment);
-  return assignment;
+export async function getById(id) {
+  const data = await rows(`SELECT ${columns} FROM assignments WHERE id = ?`, [id]);
+  return formatAssignment(data[0]);
 }
 
-// allows user to change some fields of an existing assignment and return the updated version
-// will return as undefined if the assignment doesn't exist
-export function update(id, changes) {
-  const assignment = getById(id);
-  if (!assignment) return undefined;
-  Object.assign(assignment, changes); // copies only the changed files
-  return assignment;
+export async function insert(data, userId) {
+  const result = await rows(`INSERT INTO assignments
+    (user_id, title, description, "class", dueDate, visibility, status)
+    VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING ${columns}`,
+    [userId, data.name, "", data.course, new Date(data.dueDate).toISOString(),
+      "Private", data.completed ? "Completed" : "Not started"]);
+  return formatAssignment(result[0]);
 }
 
-// deletes an assignment - returns true if it was deleted, false if it is not found
-export function remove(id) {
-  const index = assignments.findIndex((a) => a.id === id);
-  if (index === -1) return false;
-  assignments.splice(index, 1); // removes one item at that position
-  return true;
+export async function update(id, changes, userId) {
+  const result = await rows(`UPDATE assignments SET
+    title = COALESCE(?, title), "class" = COALESCE(?, "class"),
+    dueDate = COALESCE(?, dueDate), status = COALESCE(?, status)
+    WHERE id = ? AND user_id = ? RETURNING ${columns}`,
+    [changes.name ?? null, changes.course ?? null,
+      changes.dueDate ? new Date(changes.dueDate).toISOString() : null,
+      changes.completed === undefined ? null : (changes.completed ? "Completed" : "Not started"),
+      id, userId]);
+  return formatAssignment(result[0]);
 }
 
-// empties the storage and restarts the ids at 1
-// this is what the tests use so every test starts from a clean slate
-export function reset() {
-  assignments = [];
-  nextId = 1;
+export async function remove(id, userId) {
+  // remove folder links and assignment together, only for the owner
+  return await prisma.$transaction(async (tx) => {
+    await run(`DELETE FROM folder_items WHERE assignment_id = ? AND EXISTS
+      (SELECT 1 FROM assignments WHERE id = ? AND user_id = ?)`, [id, id, userId], tx);
+    const deleted = await run("DELETE FROM assignments WHERE id = ? AND user_id = ?", [id, userId], tx);
+    return deleted > 0;
+  });
 }
