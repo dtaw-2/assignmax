@@ -80,3 +80,19 @@ export const updateAssignment = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 }
+
+export const deleteAssignment = async (req, res) => {
+  const { id } = req.params;
+
+  try {
+    const remove = await prisma.assignments.delete({
+      where: {
+        id: Number(id),
+      },
+    });
+    res.status(200).json(remove);
+  } catch (err) {
+    console.error("Error: ", err);
+    res.status(500).json({ error: err.message });
+  }
+}

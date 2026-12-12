@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useUser } from "../context/AuthContext.jsx"
 import Logo from "../assets/Document.png"
 import AssignmentItemUpdate from "../components/AssignmentItemUpdate.jsx";
+import DeleteAssignmentItem from "../components/DeleteAssignmentItem.jsx";
 
 export default function AssignmentDetail() {
   const [item, setItem] = useState(null);
@@ -12,6 +13,7 @@ export default function AssignmentDetail() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
+
 
 
   const [form, setForm] = useState({
@@ -81,13 +83,25 @@ export default function AssignmentDetail() {
         values: form,
       });
 
-      console.log("Updated Assignment:", update);
-
       setItem(update);
       setSuccess("Updates have been saved");
     } catch (err) {
       console.error(err);
       setError("There was an issue saving your updates.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = async (e) => {
+    e.preventDefault();
+    try {
+      setLoading(true);
+      const remove = await DeleteAssignmentItem({ id });
+      setSuccess("Assignment has been removed");
+    } catch (err) {
+      console.error(err);
+      setError("There was an issue removing your assignment.");
     } finally {
       setLoading(false);
     }
@@ -144,7 +158,7 @@ export default function AssignmentDetail() {
                     </select>
                     <div className="flex gap-2">{item?.user_id === user?.id && (<><button className="btn-full" onClick={handleUpdate}>{ loading ? "Saving..." : "Save"}</button></>)} {item?.user_id === user?.id && (
                       <>
-                        <button className="btn-full danger">
+                        <button className="btn-full danger" onClick={ handleDelete }>
                           Delete
                         </button>
                       </>)}<button className="btn-full secondary" onClick={() => goBack(-1)}>Back</button></div>

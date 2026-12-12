@@ -8,6 +8,7 @@ import Register from "./pages/Register.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Home from "./pages/Home.jsx";
 import AddAssignment from "./pages/AddAssignment.jsx";
+import AddFolder from "./pages/AddFolder.jsx";
 import { ProtectedRoutes, RestrictedRoutes } from "./components/Routing.jsx";
 
 // this is basically a map, tells which page to show for each url
@@ -23,7 +24,8 @@ export default function App() {
         <Route element={<ProtectedRoutes />} >
         <Route path="/dashboard" element={<Dashboard />} >
           <Route index element={<Home />} />
-          <Route path="add" element={<AddAssignment />} />
+            <Route path="add" element={<AddAssignment />} />
+            <Route path="add/folder" element={<AddFolder />} />
         </Route>
         <Route path="/assignment/:id" element={<AssignmentDetail />} />
         </Route>
