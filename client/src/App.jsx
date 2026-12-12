@@ -1,21 +1,34 @@
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout.jsx";
-import AssignmentListPage from "./pages/AssignmentListPage.jsx";
-import CreateAssignmentPage from "./pages/CreateAssignmentPage.jsx";
-import AssignmentDetailPage from "./pages/AssignmentDetailPage.jsx";
-import EditAssignmentPage from "./pages/EditAssignmentPage.jsx";
+import AssignmentDetail from "./pages/AssignmentDetail.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
+import Landing from "./pages/Landing.jsx";
+import Login from "./pages/Login.jsx";
+import Register from "./pages/Register.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
+import Home from "./pages/Home.jsx";
+import AddAssignment from "./pages/AddAssignment.jsx";
+import { ProtectedRoutes, RestrictedRoutes } from "./components/Routing.jsx";
 
 // this is basically a map, tells which page to show for each url
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<AssignmentListPage />} />
-        <Route path="/assignments/new" element={<CreateAssignmentPage />} />
-        <Route path="/assignments/:id" element={<AssignmentDetailPage />} />
-        <Route path="/assignments/:id/edit" element={<EditAssignmentPage />} />
+        <Route element={<RestrictedRoutes />} >
+          <Route path="/" element={<Landing />} />
+          <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+        </Route>
+        <Route element={<ProtectedRoutes />} >
+        <Route path="/dashboard" element={<Dashboard />} >
+          <Route index element={<Home />} />
+          <Route path="add" element={<AddAssignment />} />
+        </Route>
+        <Route path="/assignment/:id" element={<AssignmentDetail />} />
+        </Route>
         <Route path="*" element={<NotFoundPage />} />
+        <Route path="/404" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );

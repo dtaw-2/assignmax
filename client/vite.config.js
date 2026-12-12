@@ -8,7 +8,7 @@ export default defineConfig({
     proxy: {
       // any request starting with /api will be forwarded to the Express server (port 3001)
       // this makes the api calls same-origin
-      "/api": "http://localhost:3001",
+      "/api": "http://127.0.0.1:3001",
     },
   },
 });

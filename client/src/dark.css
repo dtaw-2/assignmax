@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+/* these are design schemes carried over from original website design */
+:root {
+  color-scheme: dark;
+
+  --color-bg: #000000;
+  --color-surface: #121212;
+  --color-text: #ffffff;
+  --color-text-muted: #9ca3af;
+  --color-accent: #60a5fa;
+  --color-accent-text: #0b1020;
+  --color-border: #3b4252;
+  --color-danger: #f87171;
+}

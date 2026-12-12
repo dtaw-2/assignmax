@@ -1,8 +1,9 @@
+import "dotenv/config";
 import jwt from "jsonwebtoken";
 
-export const generateToken = (id, username, email, res) => {
-  const payload = { id: id, username: username, email: email };
-  const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIN: process.env.JWT_EXPIRES_IN || "7d" });
+export const generateToken = (id, username, email, theme, res) => {
+  const payload = { id: id, username: username, email: email, theme: theme };
+  const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN || "7d" });
 
   // create a cookie thats stores JWT token, we are using cookies instead of storing in localstorage because its more safe
   res.cookie("token", token, {

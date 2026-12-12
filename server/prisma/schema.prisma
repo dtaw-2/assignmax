@@ -39,7 +39,7 @@ model assignments {
   title String
   description String
   class String
-  dueDate DateTime
+  dueDate String
   visibility Visibile @default(PRIVATE)
   status AssignStatus @default(NOTSTARTED)
   created_at DateTime @default(now())

@@ -14,7 +14,7 @@ CREATE TABLE assignments (
     description TEXT NOT NULL,
     class TEXT NOT NULL,
     dueDate DATETIME,
-    visibility TEXT DEFAULT 'Private' CHECK (visibility IN ('Private', 'In-progress')),
+    visibility TEXT DEFAULT 'Private' CHECK (visibility IN ('Private', 'Public')),
     status TEXT DEFAULT 'Not started' CHECK (status IN ('Not started', 'In-progress', 'Completed')),
     created_at DATETIME,
 

@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 // only reset an explicitly recognized local database, never an external database
-if (!["file:./assignmax-m3.db", "file:./test.db"].includes(process.env.DATABASE_URL)) {
+if (!["file:./dev.db", "file:./dev.db"].includes(process.env.DATABASE_URL)) {
   throw new Error("Reset refused: not a recognized local database");
 }
 if (!process.argv.includes("--confirm")) {

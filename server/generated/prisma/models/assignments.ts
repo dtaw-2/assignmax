@@ -42,7 +42,7 @@ export type AssignmentsMinAggregateOutputType = {
   title: string | null
   description: string | null
   class: string | null
-  dueDate: Date | null
+  dueDate: string | null
   visibility: $Enums.Visibile | null
   status: $Enums.AssignStatus | null
   created_at: Date | null
@@ -54,7 +54,7 @@ export type AssignmentsMaxAggregateOutputType = {
   title: string | null
   description: string | null
   class: string | null
-  dueDate: Date | null
+  dueDate: string | null
   visibility: $Enums.Visibile | null
   status: $Enums.AssignStatus | null
   created_at: Date | null
@@ -213,7 +213,7 @@ export type AssignmentsGroupByOutputType = {
   title: string
   description: string
   class: string
-  dueDate: Date
+  dueDate: string
   visibility: $Enums.Visibile
   status: $Enums.AssignStatus
   created_at: Date
@@ -248,7 +248,7 @@ export type assignmentsWhereInput = {
   title?: Prisma.StringFilter<"assignments"> | string
   description?: Prisma.StringFilter<"assignments"> | string
   class?: Prisma.StringFilter<"assignments"> | string
-  dueDate?: Prisma.DateTimeFilter<"assignments"> | Date | string
+  dueDate?: Prisma.StringFilter<"assignments"> | string
   visibility?: Prisma.EnumVisibileFilter<"assignments"> | $Enums.Visibile
   status?: Prisma.EnumAssignStatusFilter<"assignments"> | $Enums.AssignStatus
   created_at?: Prisma.DateTimeFilter<"assignments"> | Date | string
@@ -279,7 +279,7 @@ export type assignmentsWhereUniqueInput = Prisma.AtLeast<{
   title?: Prisma.StringFilter<"assignments"> | string
   description?: Prisma.StringFilter<"assignments"> | string
   class?: Prisma.StringFilter<"assignments"> | string
-  dueDate?: Prisma.DateTimeFilter<"assignments"> | Date | string
+  dueDate?: Prisma.StringFilter<"assignments"> | string
   visibility?: Prisma.EnumVisibileFilter<"assignments"> | $Enums.Visibile
   status?: Prisma.EnumAssignStatusFilter<"assignments"> | $Enums.AssignStatus
   created_at?: Prisma.DateTimeFilter<"assignments"> | Date | string
@@ -313,7 +313,7 @@ export type assignmentsScalarWhereWithAggregatesInput = {
   title?: Prisma.StringWithAggregatesFilter<"assignments"> | string
   description?: Prisma.StringWithAggregatesFilter<"assignments"> | string
   class?: Prisma.StringWithAggregatesFilter<"assignments"> | string
-  dueDate?: Prisma.DateTimeWithAggregatesFilter<"assignments"> | Date | string
+  dueDate?: Prisma.StringWithAggregatesFilter<"assignments"> | string
   visibility?: Prisma.EnumVisibileWithAggregatesFilter<"assignments"> | $Enums.Visibile
   status?: Prisma.EnumAssignStatusWithAggregatesFilter<"assignments"> | $Enums.AssignStatus
   created_at?: Prisma.DateTimeWithAggregatesFilter<"assignments"> | Date | string
@@ -323,7 +323,7 @@ export type assignmentsCreateInput = {
   title: string
   description: string
   class: string
-  dueDate: Date | string
+  dueDate: string
   visibility?: $Enums.Visibile
   status?: $Enums.AssignStatus
   created_at?: Date | string
@@ -337,7 +337,7 @@ export type assignmentsUncheckedCreateInput = {
   title: string
   description: string
   class: string
-  dueDate: Date | string
+  dueDate: string
   visibility?: $Enums.Visibile
   status?: $Enums.AssignStatus
   created_at?: Date | string
@@ -348,7 +348,7 @@ export type assignmentsUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   class?: Prisma.StringFieldUpdateOperationsInput | string
-  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibileFieldUpdateOperationsInput | $Enums.Visibile
   status?: Prisma.EnumAssignStatusFieldUpdateOperationsInput | $Enums.AssignStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -362,7 +362,7 @@ export type assignmentsUncheckedUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   class?: Prisma.StringFieldUpdateOperationsInput | string
-  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibileFieldUpdateOperationsInput | $Enums.Visibile
   status?: Prisma.EnumAssignStatusFieldUpdateOperationsInput | $Enums.AssignStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -375,7 +375,7 @@ export type assignmentsCreateManyInput = {
   title: string
   description: string
   class: string
-  dueDate: Date | string
+  dueDate: string
   visibility?: $Enums.Visibile
   status?: $Enums.AssignStatus
   created_at?: Date | string
@@ -385,7 +385,7 @@ export type assignmentsUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   class?: Prisma.StringFieldUpdateOperationsInput | string
-  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibileFieldUpdateOperationsInput | $Enums.Visibile
   status?: Prisma.EnumAssignStatusFieldUpdateOperationsInput | $Enums.AssignStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -397,7 +397,7 @@ export type assignmentsUncheckedUpdateManyInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   class?: Prisma.StringFieldUpdateOperationsInput | string
-  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibileFieldUpdateOperationsInput | $Enums.Visibile
   status?: Prisma.EnumAssignStatusFieldUpdateOperationsInput | $Enums.AssignStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -532,7 +532,7 @@ export type assignmentsCreateWithoutUserInput = {
   title: string
   description: string
   class: string
-  dueDate: Date | string
+  dueDate: string
   visibility?: $Enums.Visibile
   status?: $Enums.AssignStatus
   created_at?: Date | string
@@ -544,7 +544,7 @@ export type assignmentsUncheckedCreateWithoutUserInput = {
   title: string
   description: string
   class: string
-  dueDate: Date | string
+  dueDate: string
   visibility?: $Enums.Visibile
   status?: $Enums.AssignStatus
   created_at?: Date | string
@@ -585,7 +585,7 @@ export type assignmentsScalarWhereInput = {
   title?: Prisma.StringFilter<"assignments"> | string
   description?: Prisma.StringFilter<"assignments"> | string
   class?: Prisma.StringFilter<"assignments"> | string
-  dueDate?: Prisma.DateTimeFilter<"assignments"> | Date | string
+  dueDate?: Prisma.StringFilter<"assignments"> | string
   visibility?: Prisma.EnumVisibileFilter<"assignments"> | $Enums.Visibile
   status?: Prisma.EnumAssignStatusFilter<"assignments"> | $Enums.AssignStatus
   created_at?: Prisma.DateTimeFilter<"assignments"> | Date | string
@@ -595,7 +595,7 @@ export type assignmentsCreateWithoutFolderItemsInput = {
   title: string
   description: string
   class: string
-  dueDate: Date | string
+  dueDate: string
   visibility?: $Enums.Visibile
   status?: $Enums.AssignStatus
   created_at?: Date | string
@@ -608,7 +608,7 @@ export type assignmentsUncheckedCreateWithoutFolderItemsInput = {
   title: string
   description: string
   class: string
-  dueDate: Date | string
+  dueDate: string
   visibility?: $Enums.Visibile
   status?: $Enums.AssignStatus
   created_at?: Date | string
@@ -634,7 +634,7 @@ export type assignmentsUpdateWithoutFolderItemsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   class?: Prisma.StringFieldUpdateOperationsInput | string
-  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibileFieldUpdateOperationsInput | $Enums.Visibile
   status?: Prisma.EnumAssignStatusFieldUpdateOperationsInput | $Enums.AssignStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -647,7 +647,7 @@ export type assignmentsUncheckedUpdateWithoutFolderItemsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   class?: Prisma.StringFieldUpdateOperationsInput | string
-  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibileFieldUpdateOperationsInput | $Enums.Visibile
   status?: Prisma.EnumAssignStatusFieldUpdateOperationsInput | $Enums.AssignStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -658,7 +658,7 @@ export type assignmentsCreateManyUserInput = {
   title: string
   description: string
   class: string
-  dueDate: Date | string
+  dueDate: string
   visibility?: $Enums.Visibile
   status?: $Enums.AssignStatus
   created_at?: Date | string
@@ -668,7 +668,7 @@ export type assignmentsUpdateWithoutUserInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   class?: Prisma.StringFieldUpdateOperationsInput | string
-  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibileFieldUpdateOperationsInput | $Enums.Visibile
   status?: Prisma.EnumAssignStatusFieldUpdateOperationsInput | $Enums.AssignStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -680,7 +680,7 @@ export type assignmentsUncheckedUpdateWithoutUserInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   class?: Prisma.StringFieldUpdateOperationsInput | string
-  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibileFieldUpdateOperationsInput | $Enums.Visibile
   status?: Prisma.EnumAssignStatusFieldUpdateOperationsInput | $Enums.AssignStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -692,7 +692,7 @@ export type assignmentsUncheckedUpdateManyWithoutUserInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   class?: Prisma.StringFieldUpdateOperationsInput | string
-  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.StringFieldUpdateOperationsInput | string
   visibility?: Prisma.EnumVisibileFieldUpdateOperationsInput | $Enums.Visibile
   status?: Prisma.EnumAssignStatusFieldUpdateOperationsInput | $Enums.AssignStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -807,7 +807,7 @@ export type $assignmentsPayload<ExtArgs extends runtime.Types.Extensions.Interna
     title: string
     description: string
     class: string
-    dueDate: Date
+    dueDate: string
     visibility: $Enums.Visibile
     status: $Enums.AssignStatus
     created_at: Date
@@ -1241,7 +1241,7 @@ export interface assignmentsFieldRefs {
   readonly title: Prisma.FieldRef<"assignments", 'String'>
   readonly description: Prisma.FieldRef<"assignments", 'String'>
   readonly class: Prisma.FieldRef<"assignments", 'String'>
-  readonly dueDate: Prisma.FieldRef<"assignments", 'DateTime'>
+  readonly dueDate: Prisma.FieldRef<"assignments", 'String'>
   readonly visibility: Prisma.FieldRef<"assignments", 'Visibile'>
   readonly status: Prisma.FieldRef<"assignments", 'AssignStatus'>
   readonly created_at: Prisma.FieldRef<"assignments", 'DateTime'>
