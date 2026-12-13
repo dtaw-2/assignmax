@@ -128,12 +128,6 @@ main, .site-header, footer {
   font-size: var(--font-size-sm);
 }
 
-.nav a.active {
-  background: var(--color-accent);
-  color: var(--color-accent-text);
-  border-color: var(--color-accent);
-}
-
 /* footer */
 
 footer{

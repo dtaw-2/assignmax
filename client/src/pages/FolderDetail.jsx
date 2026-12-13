@@ -8,9 +8,7 @@ export default function FolderDetail() {
   const { user } = useUser();
   const { id } = useParams();
   const goBack = useNavigate();
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [notFound, setNotFound] = useState(false);
 
   // Fetch assignment
   useEffect(() => {
@@ -21,6 +19,12 @@ export default function FolderDetail() {
         const res = await fetch(`/api/getFolder/${id}`);
 
         const data = await res.json();
+
+        setNotFound(false);
+
+        if (res.ok && !data) {
+          setNotFound(true);
+        }
 
         if (!res.ok) {
           console.log(data.error);
@@ -39,7 +43,7 @@ export default function FolderDetail() {
 
   if (!id) return setError('Missing folder ID.');
 
-  if (folder?.user_id !== user?.id && folder?.visibility === "PRIVATE") {
+  if (folder?.user_id !== user?.id && folder?.visibility === "PRIVATE" || notFound) {
     return <Navigate to="/404" replace/>
   }
 
@@ -47,17 +51,6 @@ export default function FolderDetail() {
     <>
       <div className="p-2">
         <div className="w-full max-w-6xl mx-auto">
-          {error && (
-            <div className="error message" role="alert">
-              <div className="text-sm">{error}</div>
-            </div>
-            ) || success && (
-              <>
-                <div className="success message" role="alert">
-                  <div className="text-sm">{success}</div>
-                </div>
-              </>
-          )}
           <div className="flex align-center between mb-1">
             <div className="text-bold">{ folder?.title }</div>
             <div className="flex gap-2">
