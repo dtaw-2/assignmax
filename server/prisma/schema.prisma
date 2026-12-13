@@ -62,6 +62,6 @@ model folder_items {
   id Int @id @default(autoincrement())
   folder_id Int
   assignment_id Int @unique
-  folder folders @relation(fields: [folder_id], references: [id])
+  folder folders @relation(fields: [folder_id], references: [id], onDelete: Cascade)
   assignment assignments @relation(fields: [assignment_id], references: [id])
 }

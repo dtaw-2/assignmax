@@ -1,7 +1,6 @@
 import { Navigate, useParams, useNavigate, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useUser } from "../context/AuthContext.jsx"
-import DeleteFolder from "../components/DeleteFolder.jsx";
 import FolderItem from "../components/FolderItem.jsx";
 
 export default function FolderDetail() {
@@ -38,23 +37,6 @@ export default function FolderDetail() {
   }, [id]);
 
 
-  //folder deletion
-  const handleDelete = async (e) => {
-    e.preventDefault();
-    try {
-      setLoading(true);
-      const remove = await DeleteFolder({ id });
-      setSuccess("Folder has been removed");
-    } catch (err) {
-      console.error(err);
-      setError("There was an issue deleting your folder.");
-    } finally {
-      setLoading(false);
-      goBack(-1)
-    }
-  };
-
-
   if (!id) return setError('Missing folder ID.');
 
   if (folder?.user_id !== user?.id && folder?.visibility === "PRIVATE") {
@@ -83,7 +65,6 @@ export default function FolderDetail() {
               {folder?.user_id === user?.id && (
                 <>
                   <Link to={`/folder/update/${id}`}><button className="success"><i className="fa-solid fa-pen-to-square"></i></button></Link>
-                  <button className="danger" onClick={handleDelete}>{loading ? "Deleting.." : <i className="fa-solid fa-folder-minus"></i>}</button>
                 </>
               )}
             </div>
