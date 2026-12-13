@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useUser } from "../context/AuthContext.jsx";
 import AssignmentList from "../components/AssignmentList.jsx";
+import FolderList from "../components/FolderList.jsx";
 
 export default function Home() {
   const { user } = useUser();
@@ -13,12 +14,12 @@ export default function Home() {
 
             <div className="flex gap-2">
             <Link to="/dashboard/add">
-              <button>
+              <button className="bg-grey">
               <i className="fa-regular fa-calendar-plus"></i>
             </button>
               </Link>
               <Link to="/dashboard/add/folder">
-                <button className="success">
+                <button>
                 <i className="fa-solid fa-folder-plus"></i>
               </button>
                 </Link>
@@ -37,9 +38,10 @@ export default function Home() {
                       onChange={(event) => setFilter(event.target.value)}
                       aria-label="Filter"
                     >
-                      <option value="all">All</option>
-                      <option value="active">Active</option>
-                      <option value="completed">Completed</option>
+                      <option value="ALL">ALL</option>
+                      <option value="NOTSTARTED">NOT STARTED</option>
+                      <option value="INPROGRESS">IN PROGRESS</option>
+                      <option value="COMPLETED">COMPLETED</option>
                     </select>
                   </div>
                 </div>
@@ -60,9 +62,8 @@ export default function Home() {
               <div className="card">
                 <div className="flex align-center between b-b-1 p-2">
                   <div className="text-sm text-bold">FOLDER(S)</div>
-
                 </div>
-            <div className="p-2"></div>
+                  <FolderList />
             </div>
           </div>
           </div>

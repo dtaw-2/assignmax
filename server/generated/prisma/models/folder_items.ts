@@ -222,14 +222,14 @@ export type folder_itemsOrderByWithRelationInput = {
 
 export type folder_itemsWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  folder_id?: number
   assignment_id?: number
   AND?: Prisma.folder_itemsWhereInput | Prisma.folder_itemsWhereInput[]
   OR?: Prisma.folder_itemsWhereInput[]
   NOT?: Prisma.folder_itemsWhereInput | Prisma.folder_itemsWhereInput[]
+  folder_id?: Prisma.IntFilter<"folder_items"> | number
   folder?: Prisma.XOR<Prisma.FoldersScalarRelationFilter, Prisma.foldersWhereInput>
   assignment?: Prisma.XOR<Prisma.AssignmentsScalarRelationFilter, Prisma.assignmentsWhereInput>
-}, "id" | "folder_id" | "assignment_id">
+}, "id" | "assignment_id">
 
 export type folder_itemsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder

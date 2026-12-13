@@ -4,6 +4,7 @@ import { useUser } from "../context/AuthContext.jsx"
 import Logo from "../assets/Document.png"
 import AssignmentItemUpdate from "../components/AssignmentItemUpdate.jsx";
 import DeleteAssignmentItem from "../components/DeleteAssignmentItem.jsx";
+import AddFolderItem from "../components/AddFolderItem.jsx";
 
 export default function AssignmentDetail() {
   const [item, setItem] = useState(null);
@@ -13,8 +14,8 @@ export default function AssignmentDetail() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
-
-
+  const [folder_id, setFolderId] = useState("");
+  const [notFound, setNotFound] = useState(false);
 
   const [form, setForm] = useState({
     title: "",
@@ -34,6 +35,11 @@ export default function AssignmentDetail() {
         const res = await fetch(`/api/getAssignment/${id}`);
 
         const data = await res.json();
+        setNotFound(false);
+
+        if (res.ok && !data) {
+          setNotFound(true);
+        }
 
         if (!res.ok) {
           console.log(data.error);
@@ -63,6 +69,30 @@ export default function AssignmentDetail() {
     });
   }, [item]);
 
+  useEffect(() => {
+    if (!id) return;
+    const fetchFolder = async () => {
+      try {
+        const res = await fetch(`/api/getAssignmentFolder?assignment_id=${id}`, {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json"
+          },
+        })
+        const data = await res.json();
+        setFolderId(data.folder_id)
+
+        if (!res.ok) {
+          setError("Could not get folder.");
+          console.error(data.error);
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+    fetchFolder();
+  }, [id]);
+
   // input changes
   const handleFormUpdate = (e) => {
     const { name, value } = e.target;
@@ -82,8 +112,26 @@ export default function AssignmentDetail() {
         id,
         values: form,
       });
-
       setItem(update);
+
+      if (folder_id) {
+        const res = await fetch("/api/addFolderItems", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            assignment_id: id,
+            folder_id: folder_id
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          console.error(data.error)
+        }
+      }
       setSuccess("Updates have been saved");
     } catch (err) {
       console.error(err);
@@ -104,13 +152,14 @@ export default function AssignmentDetail() {
       setError("There was an issue removing your assignment.");
     } finally {
       setLoading(false);
+      goBack(-1)
     }
   };
 
 
   if (!id) return setError('Missing assignment ID.');
 
-  if (item?.user_id !== user?.id && item?.visibility === "PRIVATE") {
+  if (item?.user_id !== user?.id && item?.visibility === "PRIVATE" || notFound) {
     return <Navigate to="/404" replace/>
   }
 
@@ -118,6 +167,17 @@ export default function AssignmentDetail() {
     <>
       <div className="p-2">
         <div className="w-full max-w-6xl mx-auto">
+          {error && (
+            <div className="error message" role="alert">
+              <div className="text-sm">{error}</div>
+            </div>
+            ) || success && (
+              <>
+                <div className="success message" role="alert">
+                  <div className="text-sm">{success}</div>
+                </div>
+              </>
+          )}
           <div className="flex between mb-1">
             <div></div>
           </div>
@@ -126,17 +186,6 @@ export default function AssignmentDetail() {
               <div className="card p-2">
                 <div className="flex">
                   <div className="flex-1">
-                    {error && (
-                      <div className="error message" role="alert">
-                        <div className="text-sm">{error}</div>
-                      </div>
-                      ) || success && (
-                        <>
-                          <div className="success message" role="alert">
-                            <div className="text-sm">{success}</div>
-                          </div>
-                        </>
-                    )}
                     <label>Title</label>
                     <input className="form-control mb-1" name="title" value={ form.title } onChange={handleFormUpdate} placeholder={item?.title} type="text"/>
                     <label>Description</label>
@@ -156,6 +205,10 @@ export default function AssignmentDetail() {
                       <option value="PRIVATE">PRIVATE</option>
                       <option value="PUBLIC">PUBLIC</option>
                     </select>
+                    <AddFolderItem
+                      folder_id={folder_id}
+                      setFolderId={setFolderId}
+                    />
                     <div className="flex gap-2">{item?.user_id === user?.id && (<><button className="btn-full" onClick={handleUpdate}>{ loading ? "Saving..." : "Save"}</button></>)} {item?.user_id === user?.id && (
                       <>
                         <button className="btn-full danger" onClick={ handleDelete }>

@@ -9,6 +9,8 @@ import Dashboard from "./pages/Dashboard.jsx";
 import Home from "./pages/Home.jsx";
 import AddAssignment from "./pages/AddAssignment.jsx";
 import AddFolder from "./pages/AddFolder.jsx";
+import FolderDetail from "./pages/FolderDetail.jsx";
+import FolderUpdate from "./pages/FolderUpdate.jsx";
 import { ProtectedRoutes, RestrictedRoutes } from "./components/Routing.jsx";
 
 // this is basically a map, tells which page to show for each url
@@ -27,7 +29,9 @@ export default function App() {
             <Route path="add" element={<AddAssignment />} />
             <Route path="add/folder" element={<AddFolder />} />
         </Route>
-        <Route path="/assignment/:id" element={<AssignmentDetail />} />
+          <Route path="/assignment/:id" element={<AssignmentDetail />} />
+          <Route path="/folder/:id" element={<FolderDetail />} />
+          <Route path="/folder/update/:id" element={<FolderUpdate />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
         <Route path="/404" element={<NotFoundPage />} />
