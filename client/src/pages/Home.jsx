@@ -1,3 +1,4 @@
+import UpcomingDueDates from "../components/UpcomingDueDates.jsx";
 import { Link } from "react-router-dom";
 import { useUser } from "../context/AuthContext.jsx";
 import AssignmentList from "../components/AssignmentList.jsx";
@@ -52,8 +53,12 @@ export default function Home() {
           </div>
           <div className="flex-1">
           <div className="card">
-            <div className="b-b-1 p-2 text-sm text-bold">UPCOMING DUE DATES</div>
-            <div className="p-2"></div>
+            <div className="b-b-1 p-2 text-sm text-bold">
+              UPCOMING DUE DATES
+            </div>
+            <div className="p-2">
+              <UpcomingDueDates />
+            </div>
             </div>
           </div>
           </div>
