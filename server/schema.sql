@@ -3,7 +3,7 @@ CREATE TABLE users (
     username TEXT NOT NULL,
     email TEXT NOT NULL,
     password TEXT NOT NULL,
-    theme TEXT DEFAULT 'Dark' CHECK (theme IN ('Light', 'Dark')),
+    theme TEXT DEFAULT 'Light' CHECK (theme IN ('Light', 'Dark')),
     created_at DATETIME
 );
 

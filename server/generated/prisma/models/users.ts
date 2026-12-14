@@ -39,6 +39,7 @@ export type UsersMinAggregateOutputType = {
   username: string | null
   email: string | null
   password: string | null
+  theme: string | null
   created_at: Date | null
 }
 
@@ -47,6 +48,7 @@ export type UsersMaxAggregateOutputType = {
   username: string | null
   email: string | null
   password: string | null
+  theme: string | null
   created_at: Date | null
 }
 
@@ -55,6 +57,7 @@ export type UsersCountAggregateOutputType = {
   username: number
   email: number
   password: number
+  theme: number
   created_at: number
   _all: number
 }
@@ -73,6 +76,7 @@ export type UsersMinAggregateInputType = {
   username?: true
   email?: true
   password?: true
+  theme?: true
   created_at?: true
 }
 
@@ -81,6 +85,7 @@ export type UsersMaxAggregateInputType = {
   username?: true
   email?: true
   password?: true
+  theme?: true
   created_at?: true
 }
 
@@ -89,6 +94,7 @@ export type UsersCountAggregateInputType = {
   username?: true
   email?: true
   password?: true
+  theme?: true
   created_at?: true
   _all?: true
 }
@@ -184,6 +190,7 @@ export type UsersGroupByOutputType = {
   username: string
   email: string
   password: string
+  theme: string
   created_at: Date
   _count: UsersCountAggregateOutputType | null
   _avg: UsersAvgAggregateOutputType | null
@@ -215,6 +222,7 @@ export type usersWhereInput = {
   username?: Prisma.StringFilter<"users"> | string
   email?: Prisma.StringFilter<"users"> | string
   password?: Prisma.StringFilter<"users"> | string
+  theme?: Prisma.StringFilter<"users"> | string
   created_at?: Prisma.DateTimeFilter<"users"> | Date | string
   assignments?: Prisma.AssignmentsListRelationFilter
   folders?: Prisma.FoldersListRelationFilter
@@ -225,6 +233,7 @@ export type usersOrderByWithRelationInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  theme?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   assignments?: Prisma.assignmentsOrderByRelationAggregateInput
   folders?: Prisma.foldersOrderByRelationAggregateInput
@@ -238,6 +247,7 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.usersWhereInput[]
   NOT?: Prisma.usersWhereInput | Prisma.usersWhereInput[]
   password?: Prisma.StringFilter<"users"> | string
+  theme?: Prisma.StringFilter<"users"> | string
   created_at?: Prisma.DateTimeFilter<"users"> | Date | string
   assignments?: Prisma.AssignmentsListRelationFilter
   folders?: Prisma.FoldersListRelationFilter
@@ -248,6 +258,7 @@ export type usersOrderByWithAggregationInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  theme?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   _count?: Prisma.usersCountOrderByAggregateInput
   _avg?: Prisma.usersAvgOrderByAggregateInput
@@ -264,6 +275,7 @@ export type usersScalarWhereWithAggregatesInput = {
   username?: Prisma.StringWithAggregatesFilter<"users"> | string
   email?: Prisma.StringWithAggregatesFilter<"users"> | string
   password?: Prisma.StringWithAggregatesFilter<"users"> | string
+  theme?: Prisma.StringWithAggregatesFilter<"users"> | string
   created_at?: Prisma.DateTimeWithAggregatesFilter<"users"> | Date | string
 }
 
@@ -271,6 +283,7 @@ export type usersCreateInput = {
   username: string
   email: string
   password: string
+  theme?: string
   created_at?: Date | string
   assignments?: Prisma.assignmentsCreateNestedManyWithoutUserInput
   folders?: Prisma.foldersCreateNestedManyWithoutUserInput
@@ -281,6 +294,7 @@ export type usersUncheckedCreateInput = {
   username: string
   email: string
   password: string
+  theme?: string
   created_at?: Date | string
   assignments?: Prisma.assignmentsUncheckedCreateNestedManyWithoutUserInput
   folders?: Prisma.foldersUncheckedCreateNestedManyWithoutUserInput
@@ -290,6 +304,7 @@ export type usersUpdateInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.assignmentsUpdateManyWithoutUserNestedInput
   folders?: Prisma.foldersUpdateManyWithoutUserNestedInput
@@ -300,6 +315,7 @@ export type usersUncheckedUpdateInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.assignmentsUncheckedUpdateManyWithoutUserNestedInput
   folders?: Prisma.foldersUncheckedUpdateManyWithoutUserNestedInput
@@ -310,6 +326,7 @@ export type usersCreateManyInput = {
   username: string
   email: string
   password: string
+  theme?: string
   created_at?: Date | string
 }
 
@@ -317,6 +334,7 @@ export type usersUpdateManyMutationInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -325,6 +343,7 @@ export type usersUncheckedUpdateManyInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -333,6 +352,7 @@ export type usersCountOrderByAggregateInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  theme?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -345,6 +365,7 @@ export type usersMaxOrderByAggregateInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  theme?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -353,6 +374,7 @@ export type usersMinOrderByAggregateInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
+  theme?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -413,6 +435,7 @@ export type usersCreateWithoutAssignmentsInput = {
   username: string
   email: string
   password: string
+  theme?: string
   created_at?: Date | string
   folders?: Prisma.foldersCreateNestedManyWithoutUserInput
 }
@@ -422,6 +445,7 @@ export type usersUncheckedCreateWithoutAssignmentsInput = {
   username: string
   email: string
   password: string
+  theme?: string
   created_at?: Date | string
   folders?: Prisma.foldersUncheckedCreateNestedManyWithoutUserInput
 }
@@ -446,6 +470,7 @@ export type usersUpdateWithoutAssignmentsInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folders?: Prisma.foldersUpdateManyWithoutUserNestedInput
 }
@@ -455,6 +480,7 @@ export type usersUncheckedUpdateWithoutAssignmentsInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folders?: Prisma.foldersUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -463,6 +489,7 @@ export type usersCreateWithoutFoldersInput = {
   username: string
   email: string
   password: string
+  theme?: string
   created_at?: Date | string
   assignments?: Prisma.assignmentsCreateNestedManyWithoutUserInput
 }
@@ -472,6 +499,7 @@ export type usersUncheckedCreateWithoutFoldersInput = {
   username: string
   email: string
   password: string
+  theme?: string
   created_at?: Date | string
   assignments?: Prisma.assignmentsUncheckedCreateNestedManyWithoutUserInput
 }
@@ -496,6 +524,7 @@ export type usersUpdateWithoutFoldersInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.assignmentsUpdateManyWithoutUserNestedInput
 }
@@ -505,6 +534,7 @@ export type usersUncheckedUpdateWithoutFoldersInput = {
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.assignmentsUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -554,6 +584,7 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   username?: boolean
   email?: boolean
   password?: boolean
+  theme?: boolean
   created_at?: boolean
   assignments?: boolean | Prisma.users$assignmentsArgs<ExtArgs>
   folders?: boolean | Prisma.users$foldersArgs<ExtArgs>
@@ -565,6 +596,7 @@ export type usersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   username?: boolean
   email?: boolean
   password?: boolean
+  theme?: boolean
   created_at?: boolean
 }, ExtArgs["result"]["users"]>
 
@@ -573,6 +605,7 @@ export type usersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   username?: boolean
   email?: boolean
   password?: boolean
+  theme?: boolean
   created_at?: boolean
 }, ExtArgs["result"]["users"]>
 
@@ -581,10 +614,11 @@ export type usersSelectScalar = {
   username?: boolean
   email?: boolean
   password?: boolean
+  theme?: boolean
   created_at?: boolean
 }
 
-export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "email" | "password" | "created_at", ExtArgs["result"]["users"]>
+export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "email" | "password" | "theme" | "created_at", ExtArgs["result"]["users"]>
 export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignments?: boolean | Prisma.users$assignmentsArgs<ExtArgs>
   folders?: boolean | Prisma.users$foldersArgs<ExtArgs>
@@ -604,6 +638,7 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     username: string
     email: string
     password: string
+    theme: string
     created_at: Date
   }, ExtArgs["result"]["users"]>
   composites: {}
@@ -1034,6 +1069,7 @@ export interface usersFieldRefs {
   readonly username: Prisma.FieldRef<"users", 'String'>
   readonly email: Prisma.FieldRef<"users", 'String'>
   readonly password: Prisma.FieldRef<"users", 'String'>
+  readonly theme: Prisma.FieldRef<"users", 'String'>
   readonly created_at: Prisma.FieldRef<"users", 'DateTime'>
 }
     

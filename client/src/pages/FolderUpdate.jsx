@@ -101,7 +101,7 @@ export default function FolderUpdate() {
       console.error(err);
       setError("There was an issue deleting your folder.");
     } finally {
-      goBack(-2)
+      goBack("/dashboard")
     }
   };
 

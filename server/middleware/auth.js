@@ -15,7 +15,7 @@ export const authMiddleware = async (req, res, next) => {
 
     const user = await prisma.users.findUnique({
       where: { id: decoded.id },
-      select: { id: true, username: true, email: true }, // keeps the password hash off req.user
+      select: { id: true, username: true, email: true, theme: true }, // keeps the password hash off req.user
     });
 
     if (!user) {

@@ -54,12 +54,12 @@ export default function FolderDetail() {
           <div className="flex align-center between mb-1">
             <div className="text-bold">{ folder?.title }</div>
             <div className="flex gap-2">
-              <button className="secondary" onClick={() => goBack(-1)}><i className="fa-solid fa-right-to-bracket"></i></button>
               {folder?.user_id === user?.id && (
                 <>
                   <Link to={`/folder/update/${id}`}><button className="success"><i className="fa-solid fa-pen-to-square"></i></button></Link>
                 </>
               )}
+              <button className="secondary" onClick={() => goBack(-1)}><i className="fa-solid fa-right-to-bracket"></i></button>
             </div>
           </div>
           <div className="row gap-4 mb-2">

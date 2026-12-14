@@ -7,11 +7,16 @@ export function AuthProvider({ children }) {
 
   const getUser = async () => {
     try {
-      const res = await fetch("/api/getUserInfo");
+      const res = await fetch("/api/getUserInfo", {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json"
+        }
+      });
       setUser(res.ok ? await res.json() : null);
     } catch (err) {
       setUser(null);
-      console.error("Error:", err);
+      console.error(err);
     } finally {
       setLoading(false);
     }
@@ -20,6 +25,7 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     getUser();
   }, []);
+
 
   return (
     <AuthContext.Provider value={{ user, setUser, loading, getUser }}>

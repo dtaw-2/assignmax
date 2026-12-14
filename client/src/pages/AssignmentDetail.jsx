@@ -152,7 +152,7 @@ export default function AssignmentDetail() {
       setError("There was an issue removing your assignment.");
     } finally {
       setLoading(false);
-      goBack(-1)
+      goBack("/dashboard")
     }
   };
 

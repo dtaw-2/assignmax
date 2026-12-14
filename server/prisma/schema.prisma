@@ -28,6 +28,7 @@ model users {
   username String @unique
   email String @unique
   password String
+  theme String @default("Light")
   created_at DateTime @default(now())
   assignments assignments[]
   folders folders[]

@@ -55,3 +55,21 @@ export const logout = async (req, res) => {
   })
   res.status(201).json({success: "You have been logged out"})
 }
+
+export const updateTheme = async (req, res) => {
+    const { user_id } = req.query;
+  const { theme } = req.body;
+  try {
+    const update = await prisma.users.update({
+      where: {
+        id: Number(user_id),
+      },
+      data: {
+        theme: theme,
+      },
+    })
+    res.status(200).json(update);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+}
