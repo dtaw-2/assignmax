@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 export default function Landing() {
   return (
     <>
+
       <div className="center-landing">
         <div className="flex gap-1">
           <Link to="/register"><button className="landing-btn gap-1">Join <i class="fa-solid fa-arrow-right-long"></i></button></Link>

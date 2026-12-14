@@ -6,7 +6,7 @@ import { useTheme } from "../context/ThemeContext";
 
 // this is the header, navigation, and footer that appear on every page
 export default function Layout() {
-  const { user } = useUser();
+  const { user, setUser } = useUser();
   const { selectTheme, theme } = useTheme();
   const navigate = useNavigate();
 
@@ -15,10 +15,9 @@ export default function Layout() {
       await fetch("/api/logout", {
         method: "POST",
       })
+      setUser(null);
     } catch (err) {
       console.log(err);
-    } finally {
-       navigate("/logout");
     }
   }
 

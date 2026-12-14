@@ -4,7 +4,6 @@ import AssignmentDetail from "./pages/AssignmentDetail.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import Landing from "./pages/Landing.jsx";
 import Login from "./pages/Login.jsx";
-import Logout from "./pages/Logout.jsx";
 import Register from "./pages/Register.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Home from "./pages/Home.jsx";
@@ -34,7 +33,6 @@ export default function App() {
           <Route path="/folder/:id" element={<FolderDetail />} />
           <Route path="/folder/update/:id" element={<FolderUpdate />} />
         </Route>
-        <Route path="/logout" element={<Logout />} />
         <Route path="*" element={<NotFoundPage />} />
         <Route path="/404" element={<NotFoundPage />} />
       </Route>
