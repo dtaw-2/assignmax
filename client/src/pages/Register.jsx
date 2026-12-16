@@ -65,16 +65,23 @@ export default function Register() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error);
+        setError(
+            data.error?.message ||
+            data.error ||
+            "Registration failed"
+        );
         return;
       }
+
       setSuccess(data.success);
       await getUser();
+      navigate("/dashboard");
+
     } catch (err) {
       console.error("Error: ", err);
+      setError("Unable to register. Please try again.");
     } finally {
       setLoading(false);
-      navigate("/dashboard");
     }
   }
 
